@@ -64,7 +64,7 @@ sigil_npc_main:
             click trigger:
                 script:
                 - ratelimit <player> 10s
-                - playsound <player> sound:ui.button.click
+                - playsound <player> sound:entity.bee.sting
                 - execute as_player "sigil balance"
 
 ## Staff World Teleport NPC
@@ -85,13 +85,9 @@ staff_npc_main:
             click trigger:
                 script:
                 - ratelimit <player> 10s
-                - if !<player.has_permission[denizen.admin]>:
-                    - narrate hi
+                - if <player.has_permission[group.ht-staff]>:
+                    - adjust <player> send_to:HollowStaff
 
                 - else:
                     - playsound <player> sound:entity.firework_rocket.launch
-                    - random:
-                        - narrate "hmm wait a minute... I don't work here!"
-                        - narrate "Hey <player.name>! This area is staff-only!"
-                        - narrate "Try somewhere else, secret meeting in progress.."
-                        - narrate "What's the password? ... Just kidding, that's not how you gain access"
+                    - give firework_rocket[firework_power=3] quantity:42 to:<player.inventory>
