@@ -91,3 +91,39 @@ staff_npc_main:
                 - else:
                     - playsound <player> sound:entity.firework_rocket.launch
                     - give firework_rocket[firework_power=3] quantity:42 to:<player.inventory>
+
+## Christmas Present
+xmas_npc:
+    type: assignment
+    actions:
+        on assignment:
+        - trigger name:click state:true
+    interact scripts:
+    - xmas_npc_main
+
+xmas_npc_main:
+    type: interact
+    debug: false
+    steps:
+        #first time meeting the NPC
+        1:
+            click trigger:
+                script:
+                - ratelimit <player> 10s
+                - playsound <player> sound:ui.button.click
+                - wait 5t
+                - execute as_server 'sigil give <player.name> 60'
+                - narrate "<&nl><&8>[<&e>Present<&8>]<&color[#d3d3d3]> Merry Christmas and Happy New Years from the HollowCraft Team! <&nl>"
+                - playsound <player> sound:minecraft:entity.firework_rocket.launch
+                - wait 5t
+                - playsound <player> sound:minecraft:entity.firework_rocket.blast
+                - zap 2
+        2:
+            click trigger:
+                - ratelimit <player> 10s
+                - playsound <player> sound:ui.button.click
+                - wait 5t
+                - narrate "<&nl><&8>[<&e>Present<&8>]<&color[#d3d3d3]> Merry Christmas and Happy New Years from the HollowCraft Team! <&nl>"
+                - playsound <player> sound:minecraft:entity.firework_rocket.launch
+                - wait 5t
+                - playsound <player> sound:minecraft:entity.firework_rocket.blast

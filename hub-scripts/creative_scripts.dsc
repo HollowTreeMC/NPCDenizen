@@ -32,6 +32,7 @@ creative_cali_main:
                         - narrate "<&8>[<&d>Dreamer<&8>] <&6>Cali<&f>: Hello <player.name>! Welcome to HollowDreams! To get started, you can use <&6>/plot auto <&f>for a plot or claim land in the custom world with a <&6>golden shovel<&f>!"
                         - give golden_shovel
                         - give wooden_axe
+                        - execute as_server 'sigil give <player.name> 30'
                     - flag <player> cali_first_join
 
 
@@ -128,7 +129,7 @@ sigil_shop_inventory_gui:
                 - narrate "You have the maximum number of claims!"
                 - stop
 
-            - else if <player.has_permission[griefprevention.maxclaims.3]>:
+            - else if <player.has_permission[griefprevention.maxclaims.2]>:
                 - execute as_server "lp user <player.name> permission set griefprevention.maxclaims.3 true server=HollowDreams"
                 - flag <player> Max_Claims:3
 
